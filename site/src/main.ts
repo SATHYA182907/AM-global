@@ -8,6 +8,8 @@ import Lenis from 'lenis';
 import { divisions, inr } from './estimates';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+// Phone browsers resize the page when the address bar hides; don't recalculate every scroll scene for that
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const WA = '919488225273';
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector(s) as T | null;
@@ -84,8 +86,10 @@ ScrollTrigger.create({
 
 // The floating WhatsApp button stays out of the way on the hero (the nav has one) and on the contact form
 const waFloat = $('.wa-float')!;
-const floatAway = { hero: true, contact: false };
-const syncFloat = () => waFloat.classList.toggle('is-away', floatAway.hero || floatAway.contact);
+const floatAway = { hero: true, contact: false, cards: false };
+const syncFloat = () => waFloat.classList.toggle('is-away', floatAway.hero || floatAway.contact || floatAway.cards);
+// On phones the round button would sit on top of each company card's own button
+ScrollTrigger.create({ trigger: '.companies', start: 'top 60%', end: 'bottom 40%', onToggle: (s) => { floatAway.cards = s.isActive && window.innerWidth <= 900; syncFloat(); } });
 syncFloat();
 ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom 30%', onToggle: (s) => { floatAway.hero = s.isActive; syncFloat(); } });
 ScrollTrigger.create({ trigger: '#contact', start: 'top 70%', end: 'bottom top', onToggle: (s) => { floatAway.contact = s.isActive; syncFloat(); } });
@@ -183,7 +187,7 @@ if (reduced) {
 const mm = gsap.matchMedia();
 
 mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 901px)' }, (ctx) => {
-  const { motion, desktop } = ctx.conditions as { motion: boolean; desktop: boolean };
+  const { motion } = ctx.conditions as { motion: boolean };
   if (!motion) return;
 
   // Hero exit: headline condenses, orbit swings away
@@ -201,7 +205,7 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
 
   // Companies: each panel settles back as the next one slides over it
   const panels = $$('.panel');
-  if (desktop) {
+  {
     panels.forEach((panel, i) => {
       const next = panels[i + 1];
       if (next) {
@@ -249,7 +253,7 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
   });
 
   // Gallery: horizontal strip on desktop
-  if (desktop) {
+  {
     const track = $('[data-track]')!;
     gsap.to(track, {
       x: () => -(track.scrollWidth - window.innerWidth), ease: 'none',
