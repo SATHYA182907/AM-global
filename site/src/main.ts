@@ -203,8 +203,8 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
       const next = panels[i + 1];
       if (next) {
         gsap.to(panel.querySelector('.panel__inner'), {
-          scale: 0.9, opacity: 0.35, ease: 'none',
-          scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top', scrub: true },
+          scale: 0.94, filter: 'brightness(0.7)', ease: 'none',
+          scrollTrigger: { trigger: next, start: 'top bottom', end: () => `top ${parseFloat(getComputedStyle(next).top) || 0}px`, scrub: true, invalidateOnRefresh: true },
         });
       }
     });
