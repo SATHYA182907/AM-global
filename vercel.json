@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "installCommand": "cd site && npm ci",
-  "buildCommand": "cd site && npm run build",
-  "outputDirectory": "site/dist",
+  "installCommand": "if [ -d site ]; then cd site; fi && npm ci",
+  "buildCommand": "if [ -d site ]; then cd site && npm run build && rm -rf ../dist && cp -r dist ../dist; else npm run build; fi",
+  "outputDirectory": "dist",
   "headers": [
     {
       "source": "/assets/(.*)",
