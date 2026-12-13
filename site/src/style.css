@@ -383,14 +383,60 @@ button { font: inherit; color: inherit; }
 @media (max-width: 900px) { .registered { grid-template-columns: 1fr; } .registered .btn { width: 100%; } }
 @media (max-width: 480px) { .cert__grid { grid-template-columns: 1fr; } }
 
-/* Reviews */
-.reviews { padding: 0 var(--gutter) var(--section); max-width: 1500px; margin: 0 auto; }
-.reviews__list { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem) clamp(2rem, 5vw, 5rem); }
-.review { border-top: 2px solid var(--ink); padding-top: 1.5rem; }
-.review blockquote { margin: 0 0 1.2rem; font-size: var(--step-2); line-height: 1.2; letter-spacing: -.02em; font-weight: 560; }
-.review__who { margin: 0; color: var(--muted); }
-.review__who b { color: var(--ink); display: block; }
-@media (max-width: 800px) { .reviews__list { grid-template-columns: 1fr; } }
+/* Reviews: separate cards drifting left to right in a seamless loop */
+.reviews { padding: 0 0 var(--section); overflow: hidden; }
+.reviews__head { max-width: 1500px; margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
+.reviews__toggle {
+  min-height: 44px; padding: .5rem 1.1rem; margin-bottom: 1.6rem; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-weight: 620;
+}
+.reviews__toggle:hover { border-color: var(--ink); }
+.reviews__marquee {
+  margin-top: clamp(1rem, 3vw, 2rem); padding: 1.5rem 0 2.5rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.reviews__track {
+  --gap: clamp(1rem, 2vw, 1.5rem);
+  list-style: none; margin: 0; padding: 0; display: flex; gap: var(--gap); width: max-content;
+  animation: reviews-drift var(--duration, 60s) linear infinite;
+}
+.reviews__marquee:hover .reviews__track, .reviews__marquee:focus-within .reviews__track, .reviews.is-paused .reviews__track { animation-play-state: paused; }
+/* The track holds three identical sets; moving by one set (plus its trailing gap) loops seamlessly */
+@keyframes reviews-drift {
+  from { transform: translateX(calc(-100% / 3 - var(--gap) / 3)); }
+  to { transform: translateX(0); }
+}
+
+.rcard {
+  position: relative; flex: none; width: clamp(290px, 30vw, 420px); display: flex; flex-direction: column; gap: 1.1rem;
+  padding: clamp(1.3rem, 2vw, 1.75rem); border-radius: var(--radius-l); background: #fff;
+  box-shadow: 0 1px 0 var(--line), 0 22px 44px -28px rgba(13,20,51,.35);
+  border-top: 5px solid var(--c); overflow: hidden;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.rcard:hover { transform: translateY(-6px); box-shadow: 0 1px 0 var(--line), 0 30px 54px -26px rgba(13,20,51,.45); }
+.rcard__tag { margin: 0; display: flex; align-items: center; gap: .55rem; font-weight: 650; font-size: var(--step--1); color: var(--c); }
+.rcard__tag img { width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 40%, transparent); }
+.rcard__tag img.is-dark { background: #000; object-fit: contain; padding: 2px; }
+.rcard__tag span { margin-left: auto; padding: .2rem .6rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 10%, #fff); font-weight: 600; }
+.rcard__quote::before { content: "\201C"; display: block; height: 1.6rem; margin-bottom: .2rem; font-size: 3.4rem; line-height: 1; font-weight: 800; color: var(--c); }
+.rcard__quote { margin: 0; font-size: clamp(1.05rem, .95rem + .45vw, 1.3rem); line-height: 1.45; font-weight: 520; letter-spacing: -.01em; color: var(--ink); flex: 1; }
+.rcard__who { margin: 0; display: flex; align-items: center; gap: .8rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--step--1); line-height: 1.35; }
+.rcard__who b { display: block; color: var(--ink); font-size: var(--step-0); }
+.rcard__avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 700; letter-spacing: .02em; }
+
+@media (max-width: 700px) {
+  .reviews__head .h2 { margin-bottom: .5rem; }
+  .reviews__toggle { margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reviews__toggle { display: none; }
+  .reviews__marquee { -webkit-mask-image: none; mask-image: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--gutter); }
+  .reviews__track { animation: none; }
+  .rcard { scroll-snap-align: start; }
+  .rcard[aria-hidden="true"] { display: none; }
+}
 
 /* FAQ */
 .faq { background: #fff; padding: var(--section) var(--gutter); }

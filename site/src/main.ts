@@ -340,6 +340,34 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
   renderTiers(); update();
 })();
 
+/* ---------- Reviews loop ---------- */
+(() => {
+  const track = $('[data-reviews-track]');
+  const section = $('.reviews');
+  if (!track || !section) return;
+  const originals = Array.from(track.children);
+  // Two hidden copies make the loop seamless; screen readers and keyboards only meet the originals
+  for (let k = 0; k < 2; k++) {
+    originals.forEach((card) => {
+      const copy = card.cloneNode(true) as HTMLElement;
+      copy.setAttribute('aria-hidden', 'true');
+      copy.setAttribute('inert', '');
+      track.appendChild(copy);
+    });
+  }
+  // Keep a steady reading speed (about 40px a second) whatever the screen size
+  const setSpeed = () => { track.style.setProperty('--duration', `${Math.round(track.scrollWidth / 3 / 40)}s`); };
+  setSpeed();
+  window.addEventListener('resize', setSpeed);
+
+  const toggle = $<HTMLButtonElement>('[data-reviews-toggle]')!;
+  toggle.addEventListener('click', () => {
+    const paused = section.classList.toggle('is-paused');
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.textContent = paused ? 'Play' : 'Pause';
+  });
+})();
+
 /* ---------- Gallery lightbox ---------- */
 const box = $<HTMLDialogElement>('[data-lightbox]')!;
 $$<HTMLButtonElement>('.shot').forEach((b) => b.addEventListener('click', () => {

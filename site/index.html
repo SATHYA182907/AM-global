@@ -378,25 +378,34 @@
     <!-- REVIEWS -->
     <!-- TODO before launch: confirm with the client that these four reviews are from real customers. -->
     <section class="reviews" aria-labelledby="reviews-title">
-      <h2 id="reviews-title" class="h2">What our customers say.</h2>
-      <ul class="reviews__list">
-        <li class="review">
-          <blockquote>“A² Royal Events turned our family wedding into a fairytale. The stage, sound and lighting, and the catering all came together better than we hoped.”</blockquote>
-          <p class="review__who"><b>S. Murugan and family</b> Ambasamudram · Wedding</p>
-        </li>
-        <li class="review">
-          <blockquote>“AM Infotech built our company web app with care. It looks modern and loads fast, and their support team in Ambasamudram is always reachable.”</blockquote>
-          <p class="review__who"><b>K. Ramanathan</b> Managing Director, Tirunelveli · Website</p>
-        </li>
-        <li class="review">
-          <blockquote>“We buy SB Food's sambar powder in bulk for our catering business. The aroma and the grind are the same in every batch.”</blockquote>
-          <p class="review__who"><b>Anand Prabhu</b> Commercial kitchens and retail · Spices</p>
-        </li>
-        <li class="review">
-          <blockquote>“Clear legal paperwork from start to finish. They helped us buy commercial land with a clean title and no surprises.”</blockquote>
-          <p class="review__who"><b>V. Senthil Kumar</b> Property investor · Land</p>
-        </li>
-      </ul>
+      <header class="reviews__head">
+        <h2 id="reviews-title" class="h2">What our customers say.</h2>
+        <button class="reviews__toggle" type="button" aria-pressed="false" data-reviews-toggle>Pause</button>
+      </header>
+      <div class="reviews__marquee" data-marquee>
+        <ul class="reviews__track" data-reviews-track>
+            <li class="rcard" style="--c:#8E0F2A">
+              <p class="rcard__tag"><img class="is-dark" src="/img/a2-royal-events-logo.webp" alt="" width="28" height="28" />A² Royal Events<span>Wedding</span></p>
+              <blockquote class="rcard__quote">A² Royal Events turned our family wedding into a fairytale. The stage, sound and lighting, and the catering all came together better than we hoped.</blockquote>
+              <p class="rcard__who"><span class="rcard__avatar" aria-hidden="true">SM</span><span><b>S. Murugan and family</b>Ambasamudram</span></p>
+            </li>
+            <li class="rcard" style="--c:#1B36C9">
+              <p class="rcard__tag"><img class="" src="/img/am-infotech-logo.webp" alt="" width="28" height="28" />AM Infotech<span>Website</span></p>
+              <blockquote class="rcard__quote">AM Infotech built our company web app with care. It looks modern and loads fast, and their support team in Ambasamudram is always reachable.</blockquote>
+              <p class="rcard__who"><span class="rcard__avatar" aria-hidden="true">KR</span><span><b>K. Ramanathan</b>Managing Director, Tirunelveli</span></p>
+            </li>
+            <li class="rcard" style="--c:#C77F00">
+              <p class="rcard__tag"><img class="" src="/img/sb-food-production-logo.webp" alt="" width="28" height="28" />SB Food Production<span>Spices</span></p>
+              <blockquote class="rcard__quote">We buy SB Food's sambar powder in bulk for our catering business. The aroma and the grind are the same in every batch.</blockquote>
+              <p class="rcard__who"><span class="rcard__avatar" aria-hidden="true">AP</span><span><b>Anand Prabhu</b>Commercial kitchens and retail</span></p>
+            </li>
+            <li class="rcard" style="--c:#1F6B45">
+              <p class="rcard__tag"><img class="" src="/img/am-real-estate-logo.webp" alt="" width="28" height="28" />AM Real Estate's<span>Land</span></p>
+              <blockquote class="rcard__quote">Clear legal paperwork from start to finish. They helped us buy commercial land with a clean title and no surprises.</blockquote>
+              <p class="rcard__who"><span class="rcard__avatar" aria-hidden="true">VS</span><span><b>V. Senthil Kumar</b>Property investor</span></p>
+            </li>
+        </ul>
+      </div>
     </section>
 
     <!-- FAQ -->
