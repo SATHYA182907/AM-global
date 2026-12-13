@@ -261,14 +261,34 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
     scrollTrigger: { trigger: '.cars', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
   });
 
-  // One call: companies fly out from the event and wires flow
-  gsap.from('.node:not(.node--core)', {
-    left: '50%', top: '50%', scale: 0.3, opacity: 0, stagger: 0.08, ease: 'power3.out',
-    scrollTrigger: { trigger: '[data-wires]', start: 'top 85%', end: 'center 55%', scrub: true },
-  });
-  $$<SVGPathElement>('[data-wires] path').forEach((p) => {
-    gsap.to(p, { strokeDashoffset: -160, duration: 4, repeat: -1, ease: 'none' });
-  });
+  // One call: the event pass fills in, one company at a time, then gets its "Booked" stamp
+  {
+    const pass = $('[data-pass]')!;
+    const card = $('.pass__card', pass)!;
+    const rows = $$('.pass__row', pass);
+    const tl = gsap.timeline({ scrollTrigger: { trigger: pass, start: 'top 85%', end: 'bottom bottom', scrub: 0.6 } });
+    tl.from(card, { y: 60, rotateX: 12, opacity: 0, duration: 0.6, ease: 'power2.out' });
+    rows.forEach((row) => {
+      const tick = $('.pass__tick path', row)! as unknown as SVGPathElement;
+      const len = tick.getTotalLength();
+      tl.from(row, { x: 40, opacity: 0, duration: 0.4, ease: 'power2.out' }, '>-0.15')
+        .fromTo(tick, { strokeDasharray: len, strokeDashoffset: len, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.25 }, '>-0.1')
+        .to(row, { '--on': 1, duration: 0.1 }, '<');
+    });
+    tl.from('.pass__stamp', { scale: 2.4, opacity: 0, rotate: -40, duration: 0.35, ease: 'back.out(2)' })
+      .to(card, { '--shine': '-60%', duration: 0.6, ease: 'none' }, '<');
+    // Desktop: the card leans gently toward the pointer
+    if (window.matchMedia('(hover: hover)').matches) {
+      const rx = gsap.quickTo(card, 'rotateX', { duration: 0.6, ease: 'power3' });
+      const ry = gsap.quickTo(card, 'rotateY', { duration: 0.6, ease: 'power3' });
+      pass.addEventListener('pointermove', (e) => {
+        const r = pass.getBoundingClientRect();
+        rx(((e.clientY - r.top) / r.height - 0.5) * -6);
+        ry(((e.clientX - r.left) / r.width - 0.5) * 8);
+      });
+      pass.addEventListener('pointerleave', () => { rx(0); ry(0); });
+    }
+  }
 
   // Gallery: horizontal strip on desktop
   {

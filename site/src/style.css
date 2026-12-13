@@ -298,14 +298,39 @@ button { font: inherit; color: inherit; }
 .onecall__points { list-style: none; padding: 0; margin: 2rem 0; }
 .onecall__points li { padding: 1rem 0; border-top: 1px solid var(--line); color: var(--muted); }
 .onecall__points strong { color: var(--ink); display: block; font-size: var(--step-1); }
-.onecall__map { position: relative; aspect-ratio: 1; max-width: 600px; width: 100%; justify-self: center; }
-.onecall__map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.onecall__map path { fill: none; stroke: var(--marigold); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 6 10; }
-.node { position: absolute; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: .5rem; font-weight: 640; text-align: center; }
-.node img { width: clamp(60px, 9vw, 96px); height: clamp(60px, 9vw, 96px); border-radius: 50%; background: #fff; border: 3px solid var(--c); object-fit: cover; box-shadow: 0 14px 30px -14px rgba(13,20,51,.5); }
-.node--a img { background: #000; object-fit: contain; padding: 6px; }
-.node--core { left: 50%; top: 50%; width: clamp(120px, 18vw, 190px); aspect-ratio: 1; border-radius: 50%; background: var(--royal); color: #fff; justify-content: center; font-size: var(--step-1); box-shadow: 0 0 0 12px rgba(27,54,201,.12), 0 0 0 26px rgba(27,54,201,.06); }
-.node--a { left: 18%; top: 18%; } .node--b { left: 82%; top: 18%; } .node--c { left: 18%; top: 82%; } .node--d { left: 82%; top: 82%; }
+.pass { position: relative; justify-self: center; width: 100%; max-width: 560px; perspective: 1400px; }
+.pass::before { content: ""; position: absolute; inset: 8% -6% -4%; border-radius: 40px; background: radial-gradient(60% 60% at 50% 40%, rgba(245,165,36,.35), transparent 70%), radial-gradient(70% 70% at 30% 80%, rgba(27,54,201,.28), transparent 70%); filter: blur(40px); z-index: -1; }
+.pass__card { position: relative; border-radius: 28px; color: #fff; overflow: hidden;
+  background: radial-gradient(120% 80% at 100% 0%, rgba(245,165,36,.22), transparent 55%), linear-gradient(160deg, #1B36C9 0%, #0A1660 62%, #070F44 100%);
+  box-shadow: 0 40px 80px -30px rgba(10,22,96,.7), inset 0 0 0 1px rgba(255,255,255,.12); transform-style: preserve-3d; }
+.pass__card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.14) 45%, transparent 60%); background-size: 250% 100%; background-position: var(--shine, 120%) 0; }
+.pass__head { padding: clamp(1.4rem, 3vw, 2.1rem) clamp(1.4rem, 3vw, 2.1rem) 1.2rem; border-bottom: 2px dashed rgba(255,255,255,.22); position: relative; }
+.pass__head::before, .pass__head::after { content: ""; position: absolute; bottom: -14px; width: 26px; height: 26px; border-radius: 50%; background: var(--porcelain, #EEF1F8); }
+.pass__head::before { left: -13px; } .pass__head::after { right: -13px; }
+.pass__kicker { margin: 0; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--marigold); font-weight: 650; }
+.pass__title { margin: .35rem 0 .6rem; font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 760; line-height: 1.05; letter-spacing: -.02em; font-variation-settings: "wdth" 85; }
+.pass__meta { margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .88rem; color: rgba(255,255,255,.72); }
+.pass__meta span + span::before { content: "•"; margin-right: 1rem; color: var(--marigold); }
+@media (max-width: 600px) { .pass__meta { flex-direction: column; gap: .15rem; } .pass__meta span + span::before { content: none; } }
+.pass__list { list-style: none; margin: 0; padding: .6rem clamp(1rem, 2.4vw, 1.6rem); }
+.pass__row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .9rem; padding: .8rem .6rem; border-radius: 16px; position: relative; }
+.pass__row + .pass__row { border-top: 1px solid rgba(255,255,255,.08); }
+.pass__row::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: var(--c); filter: brightness(1.6) saturate(1.2); opacity: var(--on, 0); transition: opacity .3s; }
+.pass__logo { width: 52px; height: 52px; border-radius: 14px; background: #fff; object-fit: cover; box-shadow: 0 0 0 2px var(--c), 0 10px 20px -10px rgba(0,0,0,.6); }
+.pass__logo--dark { background: #000; object-fit: contain; padding: 4px; }
+.pass__what { display: flex; flex-direction: column; min-width: 0; }
+.pass__what strong { font-size: clamp(.98rem, .9rem + .3vw, 1.12rem); font-weight: 650; line-height: 1.25; }
+.pass__what small { font-size: .82rem; color: rgba(255,255,255,.62); margin-top: .15rem; }
+.pass__tick { width: 30px; height: 30px; }
+.pass__tick circle { fill: rgba(255,255,255,.06); stroke: rgba(255,255,255,.25); stroke-width: 1.5; }
+.pass__tick path { fill: none; stroke: var(--marigold); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pass__foot { display: flex; justify-content: space-between; gap: .5rem; padding: 1.1rem clamp(1.4rem, 3vw, 2.1rem) 1.4rem; background: rgba(0,0,0,.18); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 650; color: rgba(255,255,255,.85); }
+.pass__foot span::before { content: "✦ "; color: var(--marigold); }
+.pass__stamp { position: absolute; right: clamp(1rem, 3vw, 1.8rem); top: clamp(1rem, 3vw, 1.6rem); width: 104px; height: 104px; border-radius: 50%; display: grid; place-content: center; text-align: center; color: var(--marigold); border: 2.5px solid var(--marigold); box-shadow: inset 0 0 0 5px rgba(245,165,36,.18); transform: rotate(-14deg); text-transform: uppercase; line-height: 1.05; }
+.pass__stamp span { font-size: .66rem; letter-spacing: .2em; }
+.pass__stamp strong { font-size: 1.2rem; font-weight: 800; letter-spacing: .04em; }
+@media (max-width: 900px) { .pass__stamp { width: 84px; height: 84px; top: .9rem; right: .9rem; } .pass__stamp strong { font-size: 1rem; } .pass__title { padding-right: 90px; } }
+@media (max-width: 420px) { .pass__foot { font-size: .68rem; letter-spacing: .06em; } .pass__logo { width: 44px; height: 44px; } }
 @media (max-width: 900px) { .onecall { grid-template-columns: 1fr; } .onecall .btn { width: 100%; } }
 
 /* Estimator */
