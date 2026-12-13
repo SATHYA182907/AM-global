@@ -79,7 +79,10 @@ ScrollTrigger.create({
   onUpdate: (self) => {
     const y = self.scroll();
     nav.classList.toggle('is-solid', y > 60);
-    nav.classList.toggle('is-hidden', y > 400 && y > lastY && menu.hidden === true);
+    // Phones: the bar stays at the top of the page only; desktop: it hides going down and returns going up
+    const phone = window.innerWidth <= 900;
+    const away = phone ? y > 400 : y > 400 && y > lastY;
+    nav.classList.toggle('is-hidden', away && menu.hidden === true && !nav.contains(document.activeElement));
     lastY = y;
   },
 });
