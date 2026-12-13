@@ -73,17 +73,24 @@ toggle.addEventListener('click', () => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
-let lastY = 0;
+let navAway = false;
+let navPeek = false;
+const syncNav = () => nav.classList.toggle('is-hidden', navAway && !navPeek && menu.hidden === true && !nav.contains(document.activeElement));
+// Desktop: bring the bar back when the mouse goes to the top edge of the window
+window.addEventListener('mousemove', (e) => {
+  const peek = e.clientY < 24 || (navPeek && nav.contains(e.target as Node));
+  if (peek !== navPeek) { navPeek = peek; syncNav(); }
+}, { passive: true });
+nav.addEventListener('focusin', syncNav);
+nav.addEventListener('focusout', () => requestAnimationFrame(syncNav));
 ScrollTrigger.create({
   start: 0, end: 'max',
   onUpdate: (self) => {
     const y = self.scroll();
     nav.classList.toggle('is-solid', y > 60);
-    // Phones: the bar stays at the top of the page only; desktop: it hides going down and returns going up
-    const phone = window.innerWidth <= 900;
-    const away = phone ? y > 400 : y > 400 && y > lastY;
-    nav.classList.toggle('is-hidden', away && menu.hidden === true && !nav.contains(document.activeElement));
-    lastY = y;
+    // The bar stays at the top of the page only; it does not slide back in while scrolling
+    navAway = y > 400;
+    syncNav();
   },
 });
 
