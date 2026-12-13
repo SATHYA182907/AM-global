@@ -82,46 +82,29 @@ ScrollTrigger.create({
   },
 });
 
+// The floating WhatsApp button stays out of the way on the hero (the nav has one) and on the contact form
 const waFloat = $('.wa-float')!;
-ScrollTrigger.create({
-  trigger: '#contact', start: 'top 70%', end: 'bottom top',
-  onToggle: (self) => waFloat.classList.toggle('is-away', self.isActive),
-});
+const floatAway = { hero: true, contact: false };
+const syncFloat = () => waFloat.classList.toggle('is-away', floatAway.hero || floatAway.contact);
+syncFloat();
+ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom 30%', onToggle: (s) => { floatAway.hero = s.isActive; syncFloat(); } });
+ScrollTrigger.create({ trigger: '#contact', start: 'top 70%', end: 'bottom top', onToggle: (s) => { floatAway.contact = s.isActive; syncFloat(); } });
 
 /* ---------- Hero orbit ---------- */
 const hero = $('.hero')!;
-const orbit = $('.hero__orbit')!;
+const system = $('.hero__system')!;
 const beads = $$<HTMLAnchorElement>('.bead');
-const beadLayer = document.createElement('div');
-beadLayer.className = 'hero__beads';
-beadLayer.setAttribute('role', 'group');
-beadLayer.setAttribute('aria-label', 'Our five companies');
-orbit.setAttribute('aria-hidden', 'true');
-hero.appendChild(beadLayer);
-beads.forEach((b) => beadLayer.appendChild(b));
 
-const orbitState = { angle: -Math.PI / 2, speed: reduced ? 0 : 0.0016, intro: reduced ? 1 : 0 };
-let orbitGeom = { cx: 0, cy: 0, rx: 0, ry: 0, tilt: 0 };
-const titleEl = $('[data-hero-title]')!;
-function measureOrbit(fit = true) {
-  const hr = hero.getBoundingClientRect();
-  if (fit) {
-    const tr = titleEl.getBoundingClientRect();
-    const small = window.innerWidth < 700;
-    orbit.style.left = `${tr.left - hr.left + tr.width / 2}px`;
-    orbit.style.top = `${tr.top - hr.top + tr.height / 2}px`;
-    orbit.style.width = `${tr.width * (small ? 1.04 : 1.1)}px`;
-    orbit.style.height = `${tr.height * (small ? 1.3 : 1.16)}px`;
-  }
-  const r = orbit.getBoundingClientRect();
-  const sc = Number(gsap.getProperty(orbit, 'scale')) || 1;
-  const rot = (Number(gsap.getProperty(orbit, 'rotate')) || 0) - 6;
-  const w = orbit.offsetWidth * sc, h = orbit.offsetHeight * sc;
-  orbitGeom = { cx: r.left - hr.left + r.width / 2, cy: r.top - hr.top + r.height / 2, rx: (w / 2) * 0.96, ry: (h / 2) * (170 / 210), tilt: (rot * Math.PI) / 180 };
+// Matches the main ellipse in the SVG: viewBox 1000x700, rx 460, ry 225, rotated -14deg
+const TILT = (-14 * Math.PI) / 180;
+const orbitState = { angle: Math.PI * 0.35, speed: reduced ? 0 : 0.0018, intro: reduced ? 1 : 0 };
+let orbitGeom = { cx: 0, cy: 0, rx: 0, ry: 0 };
+function measureOrbit() {
+  const k = system.offsetWidth / 1000;
+  orbitGeom = { cx: system.offsetWidth / 2, cy: system.offsetHeight / 2, rx: 460 * k, ry: 225 * k };
 }
 measureOrbit();
-window.addEventListener('resize', () => measureOrbit());
-document.fonts?.ready.then(() => measureOrbit());
+window.addEventListener('resize', measureOrbit);
 
 let hovering = false;
 beads.forEach((b) => {
@@ -132,17 +115,17 @@ beads.forEach((b) => {
 });
 
 function placeBeads() {
-  const { cx, cy, rx, ry, tilt: TILT } = orbitGeom;
+  const { cx, cy, rx, ry } = orbitGeom;
   beads.forEach((b, i) => {
     const a = orbitState.angle + (i / beads.length) * Math.PI * 2;
     const ex = rx * Math.cos(a), ey = ry * Math.sin(a);
     const x = cx + ex * Math.cos(TILT) - ey * Math.sin(TILT);
     const y = cy + ex * Math.sin(TILT) + ey * Math.cos(TILT);
-    const depth = (Math.sin(a) + 1) / 2; // 0 back, 1 front
-    const s = (0.72 + depth * 0.38) * orbitState.intro;
+    const depth = (Math.sin(a) + 1) / 2; // 0 = behind the logo, 1 = in front
+    const s = (0.78 + depth * 0.3) * orbitState.intro;
     b.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
     b.style.zIndex = depth > 0.5 ? '3' : '1';
-    b.style.opacity = String((0.55 + depth * 0.45) * Math.min(1, orbitState.intro * 1.5));
+    b.style.opacity = String((0.6 + depth * 0.4) * Math.min(1, orbitState.intro * 1.5));
   });
 }
 placeBeads();
@@ -158,7 +141,7 @@ gsap.ticker.add((_, dt) => {
 const loader = $('.loader')!;
 const heroTitle = $('[data-hero-title]')!;
 const heroLines = $$('.hero__title .line > span');
-const ring = $<SVGEllipseElement>('.hero__ring ellipse')!;
+const ring = $<SVGEllipseElement>('.hero__ring-main')!;
 const seen = sessionStorage.getItem('am-seen') === '1';
 
 function heroIntro(delay = 0) {
@@ -167,7 +150,8 @@ function heroIntro(delay = 0) {
   gsap.set(ring, { strokeDasharray: len, strokeDashoffset: len });
   tl.to(ring, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 0)
     .from(heroLines, { yPercent: 110, duration: 1.1, stagger: 0.09, ease: 'power4.out' }, 0.15)
-    .to(orbitState, { intro: 1, duration: 1.4, ease: 'power3.out' }, 0.5)
+    .from('.hero__core', { scale: 0.6, opacity: 0, duration: 1.1, ease: 'back.out(1.6)' }, 0.3)
+    .to(orbitState, { intro: 1, duration: 1.4, ease: 'power3.out' }, 0.6)
     .from(['.hero__hello', '.hero__lede', '.hero__actions', '.hero__reg'], { opacity: 0, y: 20, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 0.55);
   return tl;
 }
@@ -201,9 +185,8 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
 
   // Hero exit: headline condenses, orbit swings away
   gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
-    .to(heroTitle, { fontStretch: '75%', yPercent: -18, ease: 'none' }, 0)
-    .to(orbit, { rotate: -12, scale: 1.25, ease: 'none' }, 0);
-  ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom top', scrub: true, onUpdate: () => measureOrbit(false) });
+    .to(heroTitle, { fontStretch: '75%', yPercent: -12, ease: 'none' }, 0)
+    .to(system, { yPercent: 18, rotate: 6, scale: 0.92, ease: 'none' }, 0);
 
   // Statement: words light up as you read
   const text = $('[data-words]')!;
