@@ -75,10 +75,18 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(
 
 let navAway = false;
 let navPeek = false;
-const syncNav = () => nav.classList.toggle('is-hidden', navAway && !navPeek && menu.hidden === true && !nav.contains(document.activeElement));
+const navKeyFocus = () => { const a = document.activeElement; return !!a && nav.contains(a) && a.matches(':focus-visible'); };
+const syncNav = () => nav.classList.toggle('is-hidden', navAway && !navPeek && menu.hidden === true && !navKeyFocus());
+// Clicking a link in the bar jumps to that section; the bar then gets out of the way
+nav.addEventListener('click', (e) => {
+  const link = (e.target as Element).closest('a');
+  if (!link || !link.getAttribute('href')?.startsWith('#')) return;
+  navPeek = false;
+  requestAnimationFrame(() => { (link as HTMLElement).blur(); syncNav(); });
+});
 // Desktop: bring the bar back when the mouse goes to the top edge of the window
 window.addEventListener('mousemove', (e) => {
-  const peek = e.clientY < 24 || (navPeek && nav.contains(e.target as Node));
+  const peek = e.clientY < 24 || (navPeek && e.clientY < nav.offsetHeight);
   if (peek !== navPeek) { navPeek = peek; syncNav(); }
 }, { passive: true });
 nav.addEventListener('focusin', syncNav);
