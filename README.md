@@ -24,9 +24,9 @@ npm run build
 
 The finished site is in `site/dist/`. It is plain static files and works on any static host.
 
-## Deploy on Render
+## Deploy on Vercel
 
-`render.yaml` sets this up as a Render static site. In Render, choose **New → Blueprint** and pick this repository.
+`vercel.json` at the repository root tells Vercel to install and build the `site` folder and serve `site/dist`. In Vercel, choose **Add New → Project**, import this repository and keep the Root Directory as the repository root. No other settings are needed.
 
 ## Before launch, confirm with the client
 
