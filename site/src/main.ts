@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 // Phone browsers resize the page when the address bar hides; don't recalculate every scroll scene for that
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-const WA = '919488225273';
+const WA = '918870388692';
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector(s) as T | null;
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => Array.from(root.querySelectorAll(s)) as T[];
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
