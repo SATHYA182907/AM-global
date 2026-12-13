@@ -202,7 +202,7 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
     panels.forEach((panel, i) => {
       const next = panels[i + 1];
       if (next) {
-        gsap.to(panel.querySelector('.panel__inner'), {
+        gsap.fromTo(panel.querySelector('.panel__inner'), { scale: 1, filter: 'brightness(1)' }, {
           scale: 0.94, filter: 'brightness(0.7)', ease: 'none',
           scrollTrigger: { trigger: next, start: 'top bottom', end: () => `top ${parseFloat(getComputedStyle(next).top) || 0}px`, scrub: true, invalidateOnRefresh: true },
         });
@@ -218,7 +218,7 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
     const s = new SplitText(name, { type: 'words,chars', charsClass: 'ch' });
     gsap.from(s.chars, {
       yPercent: 100, opacity: 0, stagger: 0.02, duration: 0.8, ease: 'power4.out',
-      scrollTrigger: { trigger: panel, start: desktop ? 'top 60%' : 'top 80%', toggleActions: 'play none none reverse' },
+      scrollTrigger: { trigger: panel, start: 'top 88%', toggleActions: 'play none none reverse' },
     });
   });
 
