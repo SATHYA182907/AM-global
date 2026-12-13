@@ -386,11 +386,6 @@ button { font: inherit; color: inherit; }
 /* Reviews: separate cards drifting left to right in a seamless loop */
 .reviews { padding: 0 0 var(--section); overflow: hidden; }
 .reviews__head { max-width: 1500px; margin: 0 auto; padding: 0 var(--gutter); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
-.reviews__toggle {
-  min-height: 44px; padding: .5rem 1.1rem; margin-bottom: 1.6rem; border-radius: 999px; cursor: pointer;
-  border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-weight: 620;
-}
-.reviews__toggle:hover { border-color: var(--ink); }
 .reviews__marquee {
   margin-top: clamp(1rem, 3vw, 2rem); padding: 1.5rem 0 2.5rem;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
@@ -401,7 +396,7 @@ button { font: inherit; color: inherit; }
   list-style: none; margin: 0; padding: 0; display: flex; gap: var(--gap); width: max-content;
   animation: reviews-drift var(--duration, 60s) linear infinite;
 }
-.reviews__marquee:hover .reviews__track, .reviews__marquee:focus-within .reviews__track, .reviews.is-paused .reviews__track { animation-play-state: paused; }
+.reviews__marquee:hover .reviews__track, .reviews__marquee:focus-within .reviews__track { animation-play-state: paused; }
 /* The track holds three identical sets; moving by one set (plus its trailing gap) loops seamlessly */
 @keyframes reviews-drift {
   from { transform: translateX(calc(-100% / 3 - var(--gap) / 3)); }
@@ -426,12 +421,7 @@ button { font: inherit; color: inherit; }
 .rcard__who b { display: block; color: var(--ink); font-size: var(--step-0); }
 .rcard__avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 700; letter-spacing: .02em; }
 
-@media (max-width: 700px) {
-  .reviews__head .h2 { margin-bottom: .5rem; }
-  .reviews__toggle { margin-bottom: 0; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .reviews__toggle { display: none; }
   .reviews__marquee { -webkit-mask-image: none; mask-image: none; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--gutter); }
   .reviews__track { animation: none; }
   .rcard { scroll-snap-align: start; }

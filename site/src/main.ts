@@ -343,8 +343,7 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
 /* ---------- Reviews loop ---------- */
 (() => {
   const track = $('[data-reviews-track]');
-  const section = $('.reviews');
-  if (!track || !section) return;
+  if (!track) return;
   const originals = Array.from(track.children);
   // Two hidden copies make the loop seamless; screen readers and keyboards only meet the originals
   for (let k = 0; k < 2; k++) {
@@ -360,12 +359,6 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width
   setSpeed();
   window.addEventListener('resize', setSpeed);
 
-  const toggle = $<HTMLButtonElement>('[data-reviews-toggle]')!;
-  toggle.addEventListener('click', () => {
-    const paused = section.classList.toggle('is-paused');
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.textContent = paused ? 'Play' : 'Pause';
-  });
 })();
 
 /* ---------- Gallery lightbox ---------- */
