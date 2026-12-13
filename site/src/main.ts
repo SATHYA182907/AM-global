@@ -87,7 +87,7 @@ const waFloat = $('.wa-float')!;
 const floatAway = { hero: true, contact: false };
 const syncFloat = () => waFloat.classList.toggle('is-away', floatAway.hero || floatAway.contact);
 syncFloat();
-ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom 30%', onToggle: (s) => { floatAway.hero = s.isActive; syncFloat(); } });
+ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom 30%', onToggle: (s) => { floatAway.hero = s.isActive; syncFloat(); } });
 ScrollTrigger.create({ trigger: '#contact', start: 'top 70%', end: 'bottom top', onToggle: (s) => { floatAway.contact = s.isActive; syncFloat(); } });
 
 /* ---------- Hero orbit ---------- */
@@ -106,12 +106,15 @@ function measureOrbit() {
 measureOrbit();
 window.addEventListener('resize', measureOrbit);
 
-let hovering = false;
+// Pause while the pointer is on a logo, or while a logo has keyboard focus.
+// A mouse click also focuses the link, but that focus must not keep the orbit stopped.
+const pause = { pointer: false, keyboard: false };
 beads.forEach((b) => {
-  b.addEventListener('pointerenter', () => (hovering = true));
-  b.addEventListener('pointerleave', () => (hovering = false));
-  b.addEventListener('focus', () => (hovering = true));
-  b.addEventListener('blur', () => (hovering = false));
+  b.addEventListener('pointerenter', () => (pause.pointer = true));
+  b.addEventListener('pointerleave', () => (pause.pointer = false));
+  b.addEventListener('focus', () => (pause.keyboard = b.matches(':focus-visible')));
+  b.addEventListener('blur', () => (pause.keyboard = false));
+  b.addEventListener('click', () => { pause.pointer = false; pause.keyboard = false; });
 });
 
 function placeBeads() {
@@ -130,10 +133,10 @@ function placeBeads() {
 }
 placeBeads();
 let heroVisible = true;
-ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom top', onToggle: (s) => (heroVisible = s.isActive) });
+ScrollTrigger.create({ trigger: hero, start: 'top bottom', end: 'bottom top', onToggle: (s) => (heroVisible = s.isActive) });
 gsap.ticker.add((_, dt) => {
   if (!heroVisible) return;
-  if (!hovering) orbitState.angle += orbitState.speed * (dt / 16.7);
+  if (!pause.pointer && !pause.keyboard) orbitState.angle += orbitState.speed * (dt / 16.7);
   placeBeads();
 });
 
